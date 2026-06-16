@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vibe Coding — Free AI Roadmap</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Playfair+Display:wght@700;900&display=swap');
+:root{
+  --bg:#08060f;--card:#0f0c1a;--border:#1a1628;
+  --purple:#a855f7;--pink:#ec4899;--blue:#3b82f6;
+  --orange:#f97316;--green:#22c55e;--yellow:#eab308;
+  --text:#e2d9f3;--muted:#6b5b8a;--dim:#1e1830;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.7}
+
+/* HERO */
+.hero{padding:52px 20px 36px;text-align:center;position:relative;overflow:hidden;border-bottom:1px solid var(--dim)}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(168,85,247,.1) 0%,transparent 70%);pointer-events:none}
+.course-badge{display:inline-block;background:linear-gradient(135deg,rgba(168,85,247,.15),rgba(236,72,153,.15));border:1px solid rgba(168,85,247,.3);color:var(--purple);padding:5px 18px;border-radius:20px;font-size:10px;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,6vw,3.2rem);font-weight:900;line-height:1.1;color:#fff}
+.hero h1 span{background:linear-gradient(135deg,var(--purple),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{color:var(--muted);margin-top:12px;font-size:11px;letter-spacing:1px;max-width:500px;margin-left:auto;margin-right:auto}
+
+.total-bar{display:flex;justify-content:center;gap:24px;margin-top:28px;flex-wrap:wrap}
+.total-item{text-align:center;padding:12px 20px;background:var(--card);border:1px solid var(--dim);border-radius:8px}
+.total-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900}
+.total-label{font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-top:2px}
+
+/* NAV */
+.sticky-nav{position:sticky;top:0;z-index:100;background:rgba(8,6,15,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--dim);padding:10px 16px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.sticky-nav::-webkit-scrollbar{display:none}
+.nav-inner{display:inline-flex;gap:5px;align-items:center}
+.nav-pill{display:inline-block;padding:4px 11px;border-radius:4px;font-size:9px;font-weight:700;cursor:pointer;border:1px solid var(--dim);color:var(--muted);text-decoration:none;transition:all .15s;letter-spacing:.5px}
+.nav-pill:hover{border-color:var(--purple);color:var(--purple)}
+
+/* CONTAINER */
+.container{max-width:900px;margin:0 auto;padding:0 16px 80px}
+
+/* SECTION DIVIDER */
+.sec-div{margin:44px 0 20px;display:flex;align-items:center;gap:12px}
+.sec-line{flex:1;height:1px;background:var(--dim)}
+.sec-label{font-family:'Playfair Display',serif;font-size:.9rem;font-weight:700;white-space:nowrap;color:var(--purple)}
+
+/* MODULE CARD */
+.mod-card{border:1px solid var(--border);border-radius:12px;margin-bottom:14px;overflow:hidden;transition:border-color .2s}
+.mod-card:hover{border-color:rgba(168,85,247,.25)}
+
+.mod-header{display:flex;align-items:flex-start;gap:12px;padding:16px 18px;cursor:pointer;background:var(--card);user-select:none}
+.mod-num{font-family:'Playfair Display',serif;font-weight:900;font-size:10px;padding:3px 10px;border-radius:4px;white-space:nowrap;margin-top:2px;letter-spacing:1px;flex-shrink:0;color:#000}
+.mod-info{flex:1;min-width:0}
+.mod-title{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:#fff;margin-bottom:4px}
+.mod-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.time-badge{background:rgba(234,179,8,.1);border:1px solid rgba(234,179,8,.25);color:var(--yellow);padding:2px 8px;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:1px}
+.topic-chip{background:var(--dim);color:var(--muted);padding:2px 7px;border-radius:3px;font-size:9px}
+.toggle-icon{color:var(--muted);font-size:14px;transition:transform .2s;margin-top:3px;flex-shrink:0}
+.mod-card.open .toggle-icon{transform:rotate(180deg)}
+.mod-body{display:none;border-top:1px solid var(--border)}
+.mod-card.open .mod-body{display:block}
+
+/* AI APPROACH */
+.ai-box{margin:16px 18px 0;padding:14px 16px;border-radius:8px;background:rgba(168,85,247,.05);border:1px solid rgba(168,85,247,.2);position:relative}
+.ai-box::before{content:'🤖 AI দিয়ে কীভাবে করবে';position:absolute;top:-10px;left:12px;background:var(--card);color:var(--purple);font-size:9px;font-weight:700;letter-spacing:2px;padding:0 6px}
+.ai-steps{display:grid;gap:6px;margin-top:4px}
+.ai-step{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;background:rgba(255,255,255,.02);border-radius:5px;border:1px solid rgba(168,85,247,.08)}
+.ai-icon{font-size:14px;flex-shrink:0}
+.ai-text{font-size:11px;color:var(--text);line-height:1.5}
+.ai-text strong{color:#c084fc}
+.ai-prompt{display:block;margin-top:5px;background:rgba(0,0,0,.4);border:1px solid rgba(168,85,247,.15);border-radius:4px;padding:6px 10px;font-size:10px;color:#d8b4fe;font-style:italic;line-height:1.6}
+
+/* LESSONS */
+.lessons-wrap{padding:14px 18px}
+.lessons-title{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;font-weight:700}
+.lesson-item{display:grid;grid-template-columns:1fr auto;align-items:start;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.03)}
+.lesson-item:last-child{border-bottom:none}
+.lesson-name{font-size:11px;color:var(--text);font-weight:600}
+.lesson-desc{font-size:10px;color:var(--muted);margin-top:2px;line-height:1.5}
+.lesson-time{font-size:9px;color:var(--yellow);white-space:nowrap;background:rgba(234,179,8,.08);border:1px solid rgba(234,179,8,.15);padding:2px 6px;border-radius:3px;margin-top:2px}
+
+/* FREE TOOLS */
+.tools-wrap{padding:0 18px 14px}
+.tools-title{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:700}
+.tools-grid{display:grid;gap:5px}
+.tool-item{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:8px;padding:7px 10px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:5px;text-decoration:none;transition:all .15s}
+.tool-item:hover{border-color:rgba(168,85,247,.3);background:rgba(168,85,247,.04)}
+.t-icon{font-size:13px;text-align:center}
+.t-title{color:var(--text);font-size:11px;font-weight:600;display:block}
+.t-sub{color:var(--muted);font-size:10px}
+.t-badge{font-size:9px;padding:2px 7px;border-radius:3px;white-space:nowrap;font-weight:700}
+.b-free{background:rgba(34,197,94,.08);color:var(--green);border:1px solid rgba(34,197,94,.2)}
+.b-tool{background:rgba(59,130,246,.08);color:var(--blue);border:1px solid rgba(59,130,246,.2)}
+.b-alt{background:rgba(249,115,22,.08);color:var(--orange);border:1px solid rgba(249,115,22,.2)}
+
+/* PROJECT */
+.project-box{margin:0 18px 16px;padding:14px 16px;border-radius:7px;background:rgba(34,197,94,.04);border:1px solid rgba(34,197,94,.15)}
+.proj-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:8px}
+.proj-title{font-family:'Playfair Display',serif;font-size:.9rem;font-weight:700;color:#fff;margin-bottom:4px}
+.proj-steps{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.proj-step{font-size:10px;color:var(--text);display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+.ps-num{background:var(--green);color:#000;font-weight:700;padding:1px 5px;border-radius:2px;font-size:9px;margin-top:2px;flex-shrink:0}
+
+/* TIME TABLE */
+.time-table{margin:20px 0;border:1px solid var(--dim);border-radius:10px;overflow:hidden}
+.tt-header{background:var(--card);padding:14px 18px;font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--purple);border-bottom:1px solid var(--dim)}
+.tt-row{display:grid;grid-template-columns:1fr auto auto;gap:12px;padding:10px 18px;border-bottom:1px solid rgba(255,255,255,.03);align-items:center}
+.tt-row:last-child{border-bottom:none}
+.tt-row.header{background:rgba(255,255,255,.02);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.tt-name{font-size:11px;color:var(--text)}
+.tt-days{font-size:11px;color:var(--yellow);font-weight:700;text-align:right}
+.tt-total{font-size:11px;color:var(--purple);font-weight:700;text-align:right}
+.tt-row.sum{background:rgba(168,85,247,.06);border-top:1px solid rgba(168,85,247,.2)}
+.tt-row.sum .tt-name{color:var(--purple);font-weight:700}
+.tt-row.sum .tt-days{color:#fff;font-size:13px}
+.tt-row.sum .tt-total{color:var(--green);font-size:13px}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="course-badge">Free Alternative Roadmap</div>
+  <h1>Vibe Coding<br><span>AI দিয়ে সব বানাও</span></h1>
+  <p>Coding না জেনেও — প্রতিটি module এর free alternative + AI prompt + কত দিন লাগবে</p>
+  <div class="total-bar">
+    <div class="total-item"><div class="total-num" style="color:var(--purple)">8</div><div class="total-label">Modules</div></div>
+    <div class="total-item"><div class="total-num" style="color:var(--pink)">৳0</div><div class="total-label">Cost</div></div>
+    <div class="total-item"><div class="total-num" style="color:var(--green)">~60</div><div class="total-label">Days Total</div></div>
+    <div class="total-item"><div class="total-num" style="color:var(--yellow)">2-3h</div><div class="total-label">Per Day</div></div>
+  </div>
+</div>
+
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <a href="#tt" class="nav-pill" style="border-color:rgba(168,85,247,.4);color:var(--purple)">📅 Time Plan</a>
+    <a href="#m1" class="nav-pill">M1 Landing</a>
+    <a href="#m2" class="nav-pill">M2 Plugin</a>
+    <a href="#m3" class="nav-pill">M3 WebApp</a>
+    <a href="#m4" class="nav-pill">M4 AI Tools</a>
+    <a href="#m5" class="nav-pill">M5 Flutter</a>
+    <a href="#m6" class="nav-pill">M6 Firebase</a>
+    <a href="#m7" class="nav-pill">M7 APK</a>
+    <a href="#m8" class="nav-pill">M8 Advanced</a>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- TIME TABLE -->
+<div id="tt" class="time-table" style="margin-top:32px">
+  <div class="tt-header">📅 Complete Time Allocation Plan — কত দিনে কী শিখবে</div>
+  <div class="tt-row header">
+    <div class="tt-name">Module</div>
+    <div class="tt-days">দিন</div>
+    <div class="tt-total">ঘণ্টা/দিন</div>
+  </div>
+  <div class="tt-row">
+    <div class="tt-name">🌐 M1 — Landing Page (Lovable → Bolt.new)</div>
+    <div class="tt-days">5 দিন</div>
+    <div class="tt-total">2-3 ঘণ্টা</div>
+  </div>
+  <div class="tt-row">
+    <div class="tt-name">🔌 M2 — WordPress Plugin (AI Generated)</div>
+    <div class="tt-days">7 দিন</div>
+    <div class="tt-total">2-3 ঘণ্টা</div>
+  </div>
+  <div class="tt-row">
+    <div class="tt-name">🖥 M3 — Full Stack Web App (Supabase + React)</div>
+    <div class="tt-days">12 দিন</div>
+    <div class="tt-total">3 ঘণ্টা</div>
+  </div>
+  <div class="tt-row">
+    <div class="tt-name">🛠 M4 — AI Web Tools + SEO + AdSense</div>
+    <div class="tt-days">8 দিন</div>
+    <div class="tt-total">2-3 ঘণ্টা</div>
+  </div>
+  <div class="tt-row">
+    <div class="tt-name">📱 M5 — Flutter App Setup + Firebase</div>
+    <div class="tt-days">10 দিন</div>
+    <div class="tt-total">3 ঘণ্টা</div>
+  </div>
+  <div class="tt-row">
+    <div class="tt-name">🔥 M6 — Firebase Advanced + Testing</div>
+    <div class="tt-days">7 দিন</div>
+    <div class="tt-total">2-3 ঘণ্টা</div>
+  </div>
+  <div class="tt-row">
+    <div class="tt-name">📦 M7 — APK Build + Emulator + Release</div>
+    <div class="tt-days">5 দিন</div>
+    <div class="tt-total">2-3 ঘণ্টা</div>
+  </div>
+  <div class="tt-row">
+    <div class="tt-name">🚀 M8 — Push Notification + Icon + Deploy</div>
+    <div class="tt-days">6 দিন</div>
+    <div class="tt-total">2-3 ঘণ্টা</div>
+  </div>
+  <div class="tt-row sum">
+    <div class="tt-name">🏆 TOTAL — সম্পূর্ণ Course</div>
+    <div class="tt-days">~60 দিন</div>
+    <div class="tt-total">2-3 ঘণ্টা/দিন</div>
+  </div>
+</div>
+
+<div style="margin:16px 0 32px;padding:12px 16px;background:rgba(234,179,8,.06);border:1px solid rgba(234,179,8,.2);border-radius:8px;font-size:11px;color:#fcd34d;line-height:1.7">
+  <strong style="color:var(--yellow)">⚡ Important Tips:</strong><br>
+  • দিনে <strong>2-3 ঘণ্টা</strong> দিলে ৬০ দিনে সব শেষ হবে<br>
+  • প্রতিটা module শেষে একটা <strong>real project deploy</strong> করবে<br>
+  • AI (Claude/ChatGPT) সবসময় open রাখো — যেকোনো error সাথে সাথে জিজ্ঞেস করো<br>
+  • Weekend এ extra practice করলে আরো দ্রুত হবে
+</div>
+
+<!-- MODULE 1 -->
+<div class="sec-div"><div class="sec-line"></div><div class="sec-label">◆ Landing Page Module</div><div class="sec-line"></div></div>
+
+<div class="mod-card open" id="m1">
+  <div class="mod-header" onclick="toggle(this)">
+    <span class="mod-num" style="background:var(--pink)">M1</span>
+    <div class="mod-info">
+      <div class="mod-title">🌐 Landing Page — Lovable → Bolt.new দিয়ে করো (FREE)</div>
+      <div class="mod-meta">
+        <span class="time-badge">⏱ ৫ দিন</span>
+        <span class="topic-chip">Landing Page</span><span class="topic-chip">Facebook Pixel</span><span class="topic-chip">Custom Domain</span><span class="topic-chip">Deploy</span>
+      </div>
+    </div>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="mod-body">
+    <div class="ai-box">
+      <div class="ai-steps">
+        <div class="ai-step"><span class="ai-icon">🎯</span><div class="ai-text"><strong>Lovable এর বদলে Bolt.new ব্যবহার করো (সম্পূর্ণ ফ্রি):</strong><span class="ai-prompt">"Create a high-converting landing page for [তোমার product] — include hero section, features, testimonials, pricing, FAQ, and CTA button. Modern dark design with purple accent. Mobile responsive."</span></div></div>
+        <div class="ai-step"><span class="ai-icon">💬</span><div class="ai-text"><strong>Claude/ChatGPT দিয়ে prompt বানাও:</strong><span class="ai-prompt">"আমার [product name] এর জন্য একটা high-converting landing page এর জন্য detailed prompt লেখো — target audience বাংলাদেশ, বাংলা language, সব section describe করো"</span></div></div>
+        <div class="ai-step"><span class="ai-icon">📱</span><div class="ai-text"><strong>Facebook Pixel code AI দিয়ে generate করো:</strong><span class="ai-prompt">"Facebook Pixel ID [তোমার ID] দিয়ে landing page এর &lt;head&gt; tag এ বসানোর জন্য complete pixel code দাও — PageView, Lead event সহ"</span></div></div>
+        <div class="ai-step"><span class="ai-icon">🚀</span><div class="ai-text"><strong>Deploy করো Vercel/Netlify তে — সম্পূর্ণ ফ্রি, custom domain connect করা যায়</strong></div></div>
+      </div>
+    </div>
+
+    <div class="lessons-wrap">
+      <div class="lessons-title">📚 Lessons ও সময়</div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 1 — Bolt.new signup + প্রথম landing page generate</div><div class="lesson-desc">bolt.new এ sign up, product describe করো, AI দিয়ে full page বানাও</div></div>
+        <div class="lesson-time">3 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 2 — Customization + Contact Form + CTA</div><div class="lesson-desc">AI prompt দিয়ে sections edit করো, button links set করো</div></div>
+        <div class="lesson-time">2 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 3 — GitHub এ push + Vercel deploy</div><div class="lesson-desc">Code download → GitHub repo → Vercel connect → live URL</div></div>
+        <div class="lesson-time">3 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 4 — Custom domain + Hosting setup</div><div class="lesson-desc">Namecheap/Cloudflare ফ্রি domain বা paid domain connect করো</div></div>
+        <div class="lesson-time">2 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 5 — Facebook Pixel + Performance tracking</div><div class="lesson-desc">Pixel integrate, event test, Google Analytics add করো</div></div>
+        <div class="lesson-time">2 ঘণ্টা</div>
+      </div>
+    </div>
+
+    <div class="tools-wrap">
+      <div class="tools-title">🛠 Free Alternative Tools</div>
+      <div class="tools-grid">
+        <a href="https://bolt.new" class="tool-item" target="_blank"><span class="t-icon">⚡</span><div><span class="t-title">Bolt.new — Lovable এর সেরা alternative</span><span class="t-sub">Full stack app AI দিয়ে, free tier বড়</span></div><span class="t-badge b-free">FREE</span></a>
+        <a href="https://v0.dev" class="tool-item" target="_blank"><span class="t-icon">🎨</span><div><span class="t-title">v0.dev by Vercel</span><span class="t-sub">React component + page generate, free</span></div><span class="t-badge b-free">FREE</span></a>
+        <a href="https://vercel.com" class="tool-item" target="_blank"><span class="t-icon">▲</span><div><span class="t-title">Vercel — Free Hosting</span><span class="t-sub">Custom domain, auto deploy from GitHub</span></div><span class="t-badge b-tool">Tool</span></a>
+        <a href="https://netlify.com" class="tool-item" target="_blank"><span class="t-icon">🌐</span><div><span class="t-title">Netlify — Free Hosting Alternative</span><span class="t-sub">Drag & drop deploy, free SSL</span></div><span class="t-badge b-tool">Tool</span></a>
+        <a href="https://www.youtube.com/watch?v=1bUy-1hGZpI" class="tool-item" target="_blank"><span class="t-icon">▶</span><div><span class="t-title">Landing Page with AI — YouTube</span><span class="t-sub">Bolt.new দিয়ে complete guide</span></div><span class="t-badge b-alt">Video</span></a>
+      </div>
+    </div>
+
+    <div class="project-box">
+      <div class="proj-label">🎯 M1 Final Project</div>
+      <div class="proj-title">Live Landing Page with Pixel Tracking</div>
+      <div class="proj-steps">
+        <div class="proj-step"><span class="ps-num">1</span>Bolt.new দিয়ে landing page বানাও</div>
+        <div class="proj-step"><span class="ps-num">2</span>GitHub এ push করো</div>
+        <div class="proj-step"><span class="ps-num">3</span>Vercel এ deploy করো — live URL পাও</div>
+        <div class="proj-step"><span class="ps-num">4</span>Facebook Pixel add করো</div>
+        <div class="proj-step"><span class="ps-num">5</span>Custom domain connect করো</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 2 -->
+<div class="sec-div"><div class="sec-line"></div><div class="sec-label">◆ WordPress Plugin Module</div><div class="sec-line"></div></div>
+
+<div class="mod-card" id="m2">
+  <div class="mod-header" onclick="toggle(this)">
+    <span class="mod-num" style="background:var(--blue)">M2</span>
+    <div class="mod-info">
+      <div class="mod-title">🔌 WordPress Plugin — Claude + Cursor দিয়ে বানাও (FREE)</div>
+      <div class="mod-meta">
+        <span class="time-badge">⏱ ৭ দিন</span>
+        <span class="topic-chip">WP Plugin</span><span class="topic-chip">AI Code</span><span class="topic-chip">GitHub</span><span class="topic-chip">Sell</span>
+      </div>
+    </div>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="mod-body">
+    <div class="ai-box">
+      <div class="ai-steps">
+        <div class="ai-step"><span class="ai-icon">💬</span><div class="ai-text"><strong>Plugin idea generate করতে AI কে বলো:</strong><span class="ai-prompt">"WordPress plugin এর জন্য ১০টা profitable niche idea দাও যেগুলো এখনো market এ কম আছে, WordPress.org এ সহজে rank করবে, এবং প্রিমিয়াম version বিক্রি করা যাবে"</span></div></div>
+        <div class="ai-step"><span class="ai-icon">🔧</span><div class="ai-text"><strong>Plugin code Claude দিয়ে লেখো (Antigravity এর বদলে Cursor AI use করো):</strong><span class="ai-prompt">"WordPress plugin তৈরি করো যেটা [feature describe করো] — plugin header, activation hook, admin menu, settings page, frontend display সব সহ — clean PHP code"</span></div></div>
+        <div class="ai-step"><span class="ai-icon">🎨</span><div class="ai-text"><strong>Admin UI design করতে:</strong><span class="ai-prompt">"এই WordPress plugin এর admin dashboard এর জন্য modern Bootstrap based UI HTML/CSS code দাও — professional dark theme, cards, toggle switches সহ"</span></div></div>
+        <div class="ai-step"><span class="ai-icon">💰</span><div class="ai-text"><strong>Freemium model setup করতে:</strong><span class="ai-prompt">"এই plugin এ free ও premium version এর জন্য feature lock system কীভাবে implement করব? Code সহ বুঝিয়ে দাও"</span></div></div>
+      </div>
+    </div>
+
+    <div class="lessons-wrap">
+      <div class="lessons-title">📚 Lessons ও সময়</div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 1 — Plugin idea research + AI দিয়ে market validate</div><div class="lesson-desc">Google Trends, WordPress.org search, AI দিয়ে demand check</div></div>
+        <div class="lesson-time">2 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 2-3 — Cursor AI দিয়ে plugin code generate</div><div class="lesson-desc">Local WordPress (LocalWP) এ install করে test করো</div></div>
+        <div class="lesson-time">3 ঘণ্টা/দিন</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 4 — Admin UI design + icon add</div><div class="lesson-desc">AI দিয়ে UI improve করো, DALL-E দিয়ে icon বানাও</div></div>
+        <div class="lesson-time">3 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 5 — GitHub এ push + auto-update feature</div><div class="lesson-desc">GitHub repo create, plugin update checker code add</div></div>
+        <div class="lesson-time">2 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 6-7 — Free/Premium model + Selling setup</div><div class="lesson-desc">Gumroad বা WooCommerce দিয়ে বিক্রি শুরু করো</div></div>
+        <div class="lesson-time">3 ঘণ্টা/দিন</div>
+      </div>
+    </div>
+
+    <div class="tools-wrap">
+      <div class="tools-title">🛠 Free Alternative Tools</div>
+      <div class="tools-grid">
+        <a href="https://cursor.sh" class="tool-item" target="_blank"><span class="t-icon">🤖</span><div><span class="t-title">Cursor AI — Antigravity এর বদলে</span><span class="t-sub">AI code editor, free tier, most powerful</span></div><span class="t-badge b-free">FREE</span></a>
+        <a href="https://localwp.com" class="tool-item" target="_blank"><span class="t-icon">🏠</span><div><span class="t-title">LocalWP — Local WordPress</span><span class="t-sub">Local এ WP install করে plugin test করো</span></div><span class="t-badge b-free">FREE</span></a>
+        <a href="https://claude.ai" class="tool-item" target="_blank"><span class="t-icon">🧠</span><div><span class="t-title">Claude AI — Code generate</span><span class="t-sub">Google Gemini + ChatGPT এর চেয়ে ভালো code</span></div><span class="t-badge b-free">FREE</span></a>
+        <a href="https://gumroad.com" class="tool-item" target="_blank"><span class="t-icon">💰</span><div><span class="t-title">Gumroad — Plugin বিক্রি</span><span class="t-sub">০ টাকায় শুরু, % commission</span></div><span class="t-badge b-tool">Tool</span></a>
+        <a href="https://www.youtube.com/watch?v=example" class="tool-item" target="_blank"><span class="t-icon">▶</span><div><span class="t-title">WordPress Plugin Dev with AI — YouTube</span><span class="t-sub">Cursor + Claude দিয়ে plugin tutorial</span></div><span class="t-badge b-alt">Video</span></a>
+      </div>
+    </div>
+
+    <div class="project-box">
+      <div class="proj-label">🎯 M2 Final Project</div>
+      <div class="proj-title">Live WordPress Plugin — Free + Premium</div>
+      <div class="proj-steps">
+        <div class="proj-step"><span class="ps-num">1</span>AI দিয়ে plugin code বানাও</div>
+        <div class="proj-step"><span class="ps-num">2</span>LocalWP তে test করো</div>
+        <div class="proj-step"><span class="ps-num">3</span>GitHub এ push + auto-update</div>
+        <div class="proj-step"><span class="ps-num">4</span>Gumroad এ list করো</div>
+        <div class="proj-step"><span class="ps-num">5</span>WordPress.org এ submit করো (free version)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 3 -->
+<div class="sec-div"><div class="sec-line"></div><div class="sec-label">◆ Full Stack Web App Module</div><div class="sec-line"></div></div>
+
+<div class="mod-card" id="m3">
+  <div class="mod-header" onclick="toggle(this)">
+    <span class="mod-num" style="background:var(--purple)">M3</span>
+    <div class="mod-info">
+      <div class="mod-title">🖥 Full Stack Web App — Bolt.new + Supabase (FREE)</div>
+      <div class="mod-meta">
+        <span class="time-badge">⏱ ১২ দিন</span>
+        <span class="topic-chip">React Frontend</span><span class="topic-chip">Supabase Backend</span><span class="topic-chip">Auth</span><span class="topic-chip">Payment</span><span class="topic-chip">Deploy</span>
+      </div>
+    </div>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="mod-body">
+    <div class="ai-box">
+      <div class="ai-steps">
+        <div class="ai-step"><span class="ai-icon">📋</span><div class="ai-text"><strong>PRD বানাতে AI কে বলো:</strong><span class="ai-prompt">"আমি একটা online course selling platform বানাতে চাই — এর জন্য complete PRD (Product Requirements Document) লেখো। Features: user registration, Google login, course upload, video player, payment (bKash/Stripe), admin dashboard, certificate generation"</span></div></div>
+        <div class="ai-step"><span class="ai-icon">⚡</span><div class="ai-text"><strong>Bolt.new এ full app generate করো:</strong><span class="ai-prompt">"Build a complete course selling platform with React + Supabase. Features: [PRD থেকে paste করো]. Include auth, dashboard, course listing, payment integration placeholder"</span></div></div>
+        <div class="ai-step"><span class="ai-icon">🗄</span><div class="ai-text"><strong>Supabase database AI দিয়ে setup করো:</strong><span class="ai-prompt">"এই course platform এর জন্য Supabase এ SQL schema তৈরি করো — users, courses, enrollments, payments, certificates tables — সব foreign keys এবং RLS policies সহ"</span></div></div>
+        <div class="ai-step"><span class="ai-icon">🔐</span><div class="ai-text"><strong>Google Auth + Payment integration:</strong><span class="ai-prompt">"Supabase এ Google OAuth setup করার step-by-step guide দাও এবং bKash payment এর জন্য placeholder integration code দাও"</span></div></div>
+      </div>
+    </div>
+
+    <div class="lessons-wrap">
+      <div class="lessons-title">📚 Lessons ও সময়</div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 1-2 — Setup: Node.js, Cursor, GitHub, Supabase</div><div class="lesson-desc">সব tools install করো, accounts বানাও</div></div>
+        <div class="lesson-time">3 ঘণ্টা/দিন</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 3 — PRD তৈরি করো AI দিয়ে</div><div class="lesson-desc">Claude দিয়ে detailed PRD লেখাও</div></div>
+        <div class="lesson-time">2 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 4-5 — Frontend: Bolt.new দিয়ে UI বানাও</div><div class="lesson-desc">Homepage, course list, course detail pages</div></div>
+        <div class="lesson-time">3 ঘণ্টা/দিন</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 6-7 — Supabase connect + database schema</div><div class="lesson-desc">AI দিয়ে SQL লেখাও, Supabase এ apply করো</div></div>
+        <div class="lesson-time">3 ঘণ্টা/দিন</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 8-9 — Google Sign-in + Auth flow</div><div class="lesson-desc">Supabase auth, protected routes, user dashboard</div></div>
+        <div class="lesson-time">3 ঘণ্টা/দিন</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 10 — Payment Gateway + Admin Dashboard</div><div class="lesson-desc">bKash/SSLCommerz placeholder, admin panel</div></div>
+        <div class="lesson-time">3 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 11 — Bug fix + Responsive করো</div><div class="lesson-desc">AI দিয়ে errors fix করো, mobile view check করো</div></div>
+        <div class="lesson-time">3 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 12 — Vercel deploy + SMTP email setup</div><div class="lesson-desc">Live URL, email notification, final test</div></div>
+        <div class="lesson-time">2 ঘণ্টা</div>
+      </div>
+    </div>
+
+    <div class="tools-wrap">
+      <div class="tools-title">🛠 Free Alternative Tools</div>
+      <div class="tools-grid">
+        <a href="https://bolt.new" class="tool-item" target="_blank"><span class="t-icon">⚡</span><div><span class="t-title">Bolt.new — Full Stack App Generator</span><span class="t-sub">React + Supabase app AI দিয়ে বানাও</span></div><span class="t-badge b-free">FREE</span></a>
+        <a href="https://supabase.com" class="tool-item" target="_blank"><span class="t-icon">🗄</span><div><span class="t-title">Supabase — Free Backend</span><span class="t-sub">Auth, Database, Storage, API — free tier বড়</span></div><span class="t-badge b-free">FREE</span></a>
+        <a href="https://cursor.sh" class="tool-item" target="_blank"><span class="t-icon">🤖</span><div><span class="t-title">Cursor AI — Code Editor</span><span class="t-sub">Antigravity এর সেরা free alternative</span></div><span class="t-badge b-free">FREE</span></a>
+        <a href="https://vercel.com" class="tool-item" target="_blank"><span class="t-icon">▲</span><div><span class="t-title">Vercel — Free Deploy</span><span class="t-sub">GitHub এ push করলেই auto deploy</span></div><span class="t-badge b-tool">Tool</span></a>
+        <a href="https://resend.com" class="tool-item" target="_blank"><span class="t-icon">📧</span><div><span class="t-title">Resend — Free Email API (SMTP)</span><span class="t-sub">মাসে ৩০০০ emails ফ্রি</span></div><span class="t-badge b-free">FREE</span></a>
+        <a href="https://sslcommerz.com" class="tool-item" target="_blank"><span class="t-icon">💳</span><div><span class="t-title">SSLCommerz — BD Payment Gateway</span><span class="t-sub">bKash, Nagad, Card — BD এর জন্য best</span></div><span class="t-badge b-tool">Tool</span></a>
+      </div>
+    </div>
+
+    <div class="project-box">
+      <div class="proj-label">🎯 M3 Final Project</div>
+      <div class="proj-title">Live Course Selling Platform</div>
+      <div class="proj-steps">
+        <div class="proj-step"><span class="ps-num">1</span>Bolt.new দিয়ে full frontend বানাও</div>
+        <div class="proj-step"><span class="ps-num">2</span>Supabase backend + database connect করো</div>
+        <div class="proj-step"><span class="ps-num">3</span>Google login + payment add করো</div>
+        <div class="proj-step"><span class="ps-num">4</span>Vercel এ deploy করো</div>
+        <div class="proj-step"><span class="ps-num">5</span>Portfolio এ add করো!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 4 -->
+<div class="sec-div"><div class="sec-line"></div><div class="sec-label">◆ AI Web Tools Module</div><div class="sec-line"></div></div>
+
+<div class="mod-card" id="m4">
+  <div class="mod-header" onclick="toggle(this)">
+    <span class="mod-num" style="background:var(--orange)">M4</span>
+    <div class="mod-info">
+      <div class="mod-title">🛠 AI Web Tools + SEO + AdSense (FREE)</div>
+      <div class="mod-meta">
+        <span class="time-badge">⏱ ৮ দিন</span>
+        <span class="topic-chip">Tool Build</span><span class="topic-chip">SEO</span><span class="topic-chip">AdSense</span><span class="topic-chip">Search Console</span>
+      </div>
+    </div>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="mod-body">
+    <div class="ai-box">
+      <div class="ai-steps">
+        <div class="ai-step"><span class="ai-icon">💡</span><div class="ai-text"><strong>Tool niche select করতে AI কে বলো:</strong><span class="ai-prompt">"Web-based tools এর জন্য ১০টা profitable niche দাও যেগুলো Google এ rank করা সহজ, AdSense থেকে ভালো income আসে, এবং React/HTML দিয়ে বানানো যাবে। প্রতিটার জন্য example tool name দাও"</span></div></div>
+        <div class="ai-step"><span class="ai-icon">⚡</span><div class="ai-text"><strong>Tool বানাতে Bolt.new use করো:</strong><span class="ai-prompt">"Build a [tool name] web tool — [features describe করো]. Include SEO meta tags, sitemap.xml, clean URL structure. Deploy ready React app."</span></div></div>
+        <div class="ai-step"><span class="ai-icon">📈</span><div class="ai-text"><strong>SEO optimize করতে:</strong><span class="ai-prompt">"আমার [tool name] tool এর জন্য SEO optimize করো — title, meta description, h1/h2 tags, schema markup, sitemap.xml code দাও। Target keyword: [keyword]"</span></div></div>
+        <div class="ai-step"><span class="ai-icon">💰</span><div class="ai-text"><strong>AdSense approval এর জন্য AI দিয়ে content লেখো:</strong><span class="ai-prompt">"আমার [tool] website এর জন্য About page, Privacy Policy, Terms of Service page এর content লেখো — Google AdSense approval এর জন্য ready হবে"</span></div></div>
+      </div>
+    </div>
+
+    <div class="lessons-wrap">
+      <div class="lessons-title">📚 Lessons ও সময়</div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 1 — Niche research + tool idea finalize</div><div class="lesson-desc">Google Trends, Keyword research, competitor analysis</div></div>
+        <div class="lesson-time">2 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 2-3 — Tool build with Bolt.new + AI</div><div class="lesson-desc">UI design, functionality implement, test করো</div></div>
+        <div class="lesson-time">3 ঘণ্টা/দিন</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 4 — SEO optimization + Sitemap</div><div class="lesson-desc">Meta tags, schema, sitemap.xml generate করো</div></div>
+        <div class="lesson-time">2 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 5 — GitHub + Subdomain hosting</div><div class="lesson-desc">Deploy, custom domain/subdomain connect</div></div>
+        <div class="lesson-time">2 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 6 — Google Search Console + Sitemap submit</div><div class="lesson-desc">Domain verify, sitemap submit, indexing request</div></div>
+        <div class="lesson-time">2 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 7 — AdSense apply + approval preparation</div><div class="lesson-desc">Policy pages, enough content, apply করো</div></div>
+        <div class="lesson-time">3 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 8 — Bug fix + Performance + Security</div><div class="lesson-desc">AI দিয়ে full audit করাও, fix করো</div></div>
+        <div class="lesson-time">2 ঘণ্টা</div>
+      </div>
+    </div>
+
+    <div class="tools-wrap">
+      <div class="tools-title">🛠 Free Tools</div>
+      <div class="tools-grid">
+        <a href="https://bolt.new" class="tool-item" target="_blank"><span class="t-icon">⚡</span><div><span class="t-title">Bolt.new — Tool Builder</span><span class="t-sub">Solis AI এর বদলে, full featured</span></div><span class="t-badge b-free">FREE</span></a>
+        <a href="https://search.google.com/search-console" class="tool-item" target="_blank"><span class="t-icon">🔍</span><div><span class="t-title">Google Search Console</span><span class="t-sub">SEO tracking, sitemap submit</span></div><span class="t-badge b-free">FREE</span></a>
+        <a href="https://adsense.google.com" class="tool-item" target="_blank"><span class="t-icon">💰</span><div><span class="t-title">Google AdSense</span><span class="t-sub">Tool monetize করো</span></div><span class="t-badge b-free">FREE</span></a>
+        <a href="https://www.xml-sitemaps.com" class="tool-item" target="_blank"><span class="t-icon">🗺</span><div><span class="t-title">XML Sitemaps Generator</span><span class="t-sub">Free sitemap.xml generator</span></div><span class="t-badge b-free">FREE</span></a>
+        <a href="https://pagespeed.web.dev" class="tool-item" target="_blank"><span class="t-icon">⚡</span><div><span class="t-title">PageSpeed Insights</span><span class="t-sub">Performance check করো</span></div><span class="t-badge b-free">FREE</span></a>
+      </div>
+    </div>
+
+    <div class="project-box">
+      <div class="proj-label">🎯 M4 Final Project</div>
+      <div class="proj-title">Live Web Tool + AdSense Ready</div>
+      <div class="proj-steps">
+        <div class="proj-step"><span class="ps-num">1</span>একটা useful tool বানাও (Image tools, Text tools, etc.)</div>
+        <div class="proj-step"><span class="ps-num">2</span>SEO optimize করো</div>
+        <div class="proj-step"><span class="ps-num">3</span>Search Console এ submit করো</div>
+        <div class="proj-step"><span class="ps-num">4</span>AdSense apply করো</div>
+        <div class="proj-step"><span class="ps-num">5</span>Traffic আসলে income শুরু হবে!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 5 -->
+<div class="sec-div"><div class="sec-line"></div><div class="sec-label">◆ Flutter + Firebase Module</div><div class="sec-line"></div></div>
+
+<div class="mod-card" id="m5">
+  <div class="mod-header" onclick="toggle(this)">
+    <span class="mod-num" style="background:var(--green)" style="color:#000">M5</span>
+    <div class="mod-info">
+      <div class="mod-title">📱 Flutter Setup + Firebase — AI দিয়ে App বানাও (FREE)</div>
+      <div class="mod-meta">
+        <span class="time-badge">⏱ ১০ দিন</span>
+        <span class="topic-chip">Flutter SDK</span><span class="topic-chip">Android Studio</span><span class="topic-chip">Firebase</span><span class="topic-chip">PRD</span><span class="topic-chip">UI Build</span>
+      </div>
+    </div>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="mod-body">
+    <div class="ai-box">
+      <div class="ai-steps">
+        <div class="ai-step"><span class="ai-icon">🔧</span><div class="ai-text"><strong>Flutter setup এ error হলে AI কে বলো:</strong><span class="ai-prompt">"flutter doctor কমান্ড দিলে এই error দেখাচ্ছে: [error paste করো] — Windows এ কীভাবে fix করব? Step by step বলো"</span></div></div>
+        <div class="ai-step"><span class="ai-icon">📋</span><div class="ai-text"><strong>App এর PRD বানাতে:</strong><span class="ai-prompt">"আমি Flutter দিয়ে [app idea] বানাতে চাই — এর জন্য complete PRD লেখো। Features, screens, user flows, database schema সব include করো"</span></div></div>
+        <div class="ai-step"><span class="ai-icon">🎨</span><div class="ai-text"><strong>Flutter UI code AI দিয়ে বানাও:</strong><span class="ai-prompt">"Flutter এ [screen name] screen বানাও — [design describe করো]. Material 3 design use করো, dark mode support থাকবে, responsive হবে। Complete Dart code দাও"</span></div></div>
+        <div class="ai-step"><span class="ai-icon">🔥</span><div class="ai-text"><strong>Firebase automatically configure করতে:</strong><span class="ai-prompt">"Flutter project এ Firebase CLI দিয়ে automatically configure করার complete commands দাও — flutterfire configure কীভাবে use করব?"</span></div></div>
+      </div>
+    </div>
+
+    <div class="lessons-wrap">
+      <div class="lessons-title">📚 Lessons ও সময়</div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 1-2 — Flutter SDK + Android Studio install</div><div class="lesson-desc">Download, extract, PATH set, flutter doctor run করো</div></div>
+        <div class="lesson-time">3 ঘণ্টা/দিন</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 3 — First Flutter project + Hello World</div><div class="lesson-desc">flutter create, run in Chrome, basic widgets</div></div>
+        <div class="lesson-time">2 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 4 — App idea + PRD তৈরি AI দিয়ে</div><div class="lesson-desc">Claude দিয়ে PRD, wireframe describe করাও</div></div>
+        <div class="lesson-time">2 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 5-6 — Frontend UI build (AI generated code)</div><div class="lesson-desc">All screens: home, login, dashboard, detail pages</div></div>
+        <div class="lesson-time">3 ঘণ্টা/দিন</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 7 — Firebase project create + connect</div><div class="lesson-desc">flutterfire configure, google-services.json</div></div>
+        <div class="lesson-time">3 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 8 — Firestore database + Auth setup</div><div class="lesson-desc">Database create, rules set, Google Auth enable</div></div>
+        <div class="lesson-time">3 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 9-10 — Chrome test + Bug fix AI দিয়ে</div><div class="lesson-desc">Flutter run, test features, AI দিয়ে bugs fix করো</div></div>
+        <div class="lesson-time">3 ঘণ্টা/দিন</div>
+      </div>
+    </div>
+
+    <div class="tools-wrap">
+      <div class="tools-title">🛠 Free Tools</div>
+      <div class="tools-grid">
+        <a href="https://flutter.dev/docs/get-started/install" class="tool-item" target="_blank"><span class="t-icon">💙</span><div><span class="t-title">Flutter SDK — Official</span><span class="t-sub">ফ্রি, Google maintain করে</span></div><span class="t-badge b-free">FREE</span></a>
+        <a href="https://firebase.google.com" class="tool-item" target="_blank"><span class="t-icon">🔥</span><div><span class="t-title">Firebase — Free Tier</span><span class="t-sub">Auth, Firestore, Storage — free tier বড়</span></div><span class="t-badge b-free">FREE</span></a>
+        <a href="https://developer.android.com/studio" class="tool-item" target="_blank"><span class="t-icon">🤖</span><div><span class="t-title">Android Studio — Free</span><span class="t-sub">Emulator + SDK tools</span></div><span class="t-badge b-free">FREE</span></a>
+        <a href="https://cursor.sh" class="tool-item" target="_blank"><span class="t-icon">🤖</span><div><span class="t-title">Cursor AI — Flutter code helper</span><span class="t-sub">Flutter Dart code AI দিয়ে লেখো</span></div><span class="t-badge b-free">FREE</span></a>
+        <a href="https://www.youtube.com/watch?v=VPvVD8t02U8" class="tool-item" target="_blank"><span class="t-icon">▶</span><div><span class="t-title">Flutter Crash Course — YouTube</span><span class="t-sub">Net Ninja — 3 hours complete</span></div><span class="t-badge b-alt">Video</span></a>
+      </div>
+    </div>
+
+    <div class="project-box">
+      <div class="proj-label">🎯 M5 Final Project</div>
+      <div class="proj-title">Flutter App — Chrome এ Running</div>
+      <div class="proj-steps">
+        <div class="proj-step"><span class="ps-num">1</span>Flutter + Firebase সব setup করো</div>
+        <div class="proj-step"><span class="ps-num">2</span>AI দিয়ে UI code বানাও</div>
+        <div class="proj-step"><span class="ps-num">3</span>Firebase connect করো</div>
+        <div class="proj-step"><span class="ps-num">4</span>Chrome এ test করো</div>
+        <div class="proj-step"><span class="ps-num">5</span>Google Sign-in কাজ করছে verify করো</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 6 -->
+<div class="sec-div"><div class="sec-line"></div><div class="sec-label">◆ Firebase Advanced + Testing</div><div class="sec-line"></div></div>
+
+<div class="mod-card" id="m6">
+  <div class="mod-header" onclick="toggle(this)">
+    <span class="mod-num" style="background:var(--yellow);color:#000">M6</span>
+    <div class="mod-info">
+      <div class="mod-title">🔥 Firebase Advanced + App Testing (FREE)</div>
+      <div class="mod-meta">
+        <span class="time-badge">⏱ ৭ দিন</span>
+        <span class="topic-chip">Firebase Rules</span><span class="topic-chip">Auth Testing</span><span class="topic-chip">Emulator</span><span class="topic-chip">Bug Fix</span><span class="topic-chip">Feature Add</span>
+      </div>
+    </div>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="mod-body">
+    <div class="ai-box">
+      <div class="ai-steps">
+        <div class="ai-step"><span class="ai-icon">🔒</span><div class="ai-text"><strong>Firebase security rules AI দিয়ে লেখো:</strong><span class="ai-prompt">"আমার Flutter app এর জন্য Firestore security rules লেখো — authenticated users শুধু নিজের data access করতে পারবে, admin সব access পাবে"</span></div></div>
+        <div class="ai-step"><span class="ai-icon">🐛</span><div class="ai-text"><strong>Bug fix করতে AI কে দাও:</strong><span class="ai-prompt">"আমার Flutter app এ এই error হচ্ছে: [error message paste করো] — এই stack trace দেখো এবং fix করো: [stack trace paste করো]"</span></div></div>
+        <div class="ai-step"><span class="ai-icon">✨</span><div class="ai-text"><strong>নতুন feature add করতে:</strong><span class="ai-prompt">"আমার existing Flutter app এ [feature name] feature add করো। Current code structure: [describe করো]. Complete code দাও integration সহ"</span></div></div>
+      </div>
+    </div>
+
+    <div class="lessons-wrap">
+      <div class="lessons-title">📚 Lessons ও সময়</div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 1 — Android Studio Emulator setup</div><div class="lesson-desc">Virtual device create, system image download, app run করো</div></div>
+        <div class="lesson-time">3 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 2 — SHA fingerprint + Google Auth fix</div><div class="lesson-desc">keytool command, SHA1/SHA256 add to Firebase</div></div>
+        <div class="lesson-time">2 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 3-4 — All features test + Bug fix</div><div class="lesson-desc">প্রতিটা feature test করো, AI দিয়ে bugs fix করো</div></div>
+        <div class="lesson-time">3 ঘণ্টা/দিন</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 5 — New features add via AI</div><div class="lesson-desc">PRD update করো, AI দিয়ে implement করাও</div></div>
+        <div class="lesson-time">3 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 6-7 — Firebase rules + Security audit</div><div class="lesson-desc">Firestore rules, Auth rules, security check</div></div>
+        <div class="lesson-time">2 ঘণ্টা/দিন</div>
+      </div>
+    </div>
+
+    <div class="tools-wrap">
+      <div class="tools-title">🛠 Free Tools</div>
+      <div class="tools-grid">
+        <a href="https://firebase.google.com/docs/rules" class="tool-item" target="_blank"><span class="t-icon">🔒</span><div><span class="t-title">Firebase Security Rules Docs</span><span class="t-sub">Official guide, examples সহ</span></div><span class="t-badge b-free">FREE</span></a>
+        <a href="https://firebase.google.com/docs/emulator-suite" class="tool-item" target="_blank"><span class="t-icon">🖥</span><div><span class="t-title">Firebase Local Emulator Suite</span><span class="t-sub">Local এ Firebase test করো</span></div><span class="t-badge b-free">FREE</span></a>
+        <a href="https://www.youtube.com/watch?v=rWamixHIKmQ" class="tool-item" target="_blank"><span class="t-icon">▶</span><div><span class="t-title">Flutter Firebase Auth Tutorial</span><span class="t-sub">Complete auth flow</span></div><span class="t-badge b-alt">Video</span></a>
+      </div>
+    </div>
+
+    <div class="project-box">
+      <div class="proj-label">🎯 M6 Final Project</div>
+      <div class="proj-title">Fully Tested Flutter App</div>
+      <div class="proj-steps">
+        <div class="proj-step"><span class="ps-num">1</span>Emulator এ সব features test করো</div>
+        <div class="proj-step"><span class="ps-num">2</span>Google Sign-in emulator এ কাজ করছে verify করো</div>
+        <div class="proj-step"><span class="ps-num">3</span>Firebase rules secure করো</div>
+        <div class="proj-step"><span class="ps-num">4</span>AI দিয়ে extra features add করো</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 7 -->
+<div class="sec-div"><div class="sec-line"></div><div class="sec-label">◆ APK Build Module</div><div class="sec-line"></div></div>
+
+<div class="mod-card" id="m7">
+  <div class="mod-header" onclick="toggle(this)">
+    <span class="mod-num" style="background:var(--pink)">M7</span>
+    <div class="mod-info">
+      <div class="mod-title">📦 APK Build + Release + Real Device Test (FREE)</div>
+      <div class="mod-meta">
+        <span class="time-badge">⏱ ৫ দিন</span>
+        <span class="topic-chip">APK Build</span><span class="topic-chip">Gradle Fix</span><span class="topic-chip">Real Device</span><span class="topic-chip">Play Store Prep</span>
+      </div>
+    </div>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="mod-body">
+    <div class="ai-box">
+      <div class="ai-steps">
+        <div class="ai-step"><span class="ai-icon">🔨</span><div class="ai-text"><strong>APK build error fix করতে:</strong><span class="ai-prompt">"flutter build apk command দিলে এই Gradle error হচ্ছে: [error paste করো] — কীভাবে fix করব? build.gradle এ কী change করতে হবে?"</span></div></div>
+        <div class="ai-step"><span class="ai-icon">🔑</span><div class="ai-text"><strong>Release APK sign করতে:</strong><span class="ai-prompt">"Flutter APK release signing এর জন্য keystore বানানো এবং build.gradle configure করার step-by-step guide দাও"</span></div></div>
+        <div class="ai-step"><span class="ai-icon">📱</span><div class="ai-text"><strong>Play Store এর জন্য prepare করতে:</strong><span class="ai-prompt">"Google Play Store এ app submit করার জন্য কী কী prepare করতে হবে? Screenshots, description, privacy policy — checklist দাও"</span></div></div>
+      </div>
+    </div>
+
+    <div class="lessons-wrap">
+      <div class="lessons-title">📚 Lessons ও সময়</div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 1 — Java JDK + Dart Plugin install</div><div class="lesson-desc">Android Studio plugins, JDK setup</div></div>
+        <div class="lesson-time">2 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 2 — Debug APK build + test</div><div class="lesson-desc">flutter build apk, install on device</div></div>
+        <div class="lesson-time">2 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 3 — Gradle errors fix (AI দিয়ে)</div><div class="lesson-desc">Common Gradle errors, AI দিয়ে সব fix করো</div></div>
+        <div class="lesson-time">3 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 4 — Release APK + Keystore signing</div><div class="lesson-desc">Production APK বানাও, sign করো</div></div>
+        <div class="lesson-time">3 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 5 — Real device install + final test</div><div class="lesson-desc">Phone এ install করো, সব test করো</div></div>
+        <div class="lesson-time">2 ঘণ্টা</div>
+      </div>
+    </div>
+
+    <div class="tools-wrap">
+      <div class="tools-title">🛠 Free Tools</div>
+      <div class="tools-grid">
+        <a href="https://www.oracle.com/java/technologies/downloads/" class="tool-item" target="_blank"><span class="t-icon">☕</span><div><span class="t-title">Java JDK — Free</span><span class="t-sub">APK build এর জন্য দরকার</span></div><span class="t-badge b-free">FREE</span></a>
+        <a href="https://docs.flutter.dev/deployment/android" class="tool-item" target="_blank"><span class="t-icon">📖</span><div><span class="t-title">Flutter Android Deployment Guide</span><span class="t-sub">Official docs, step by step</span></div><span class="t-badge b-free">FREE</span></a>
+        <a href="https://www.youtube.com/watch?v=Vd7EjQiwW9Y" class="tool-item" target="_blank"><span class="t-icon">▶</span><div><span class="t-title">Flutter APK Build Tutorial</span><span class="t-sub">Release APK complete guide</span></div><span class="t-badge b-alt">Video</span></a>
+      </div>
+    </div>
+
+    <div class="project-box">
+      <div class="proj-label">🎯 M7 Final Project</div>
+      <div class="proj-title">Signed Release APK — Play Store Ready</div>
+      <div class="proj-steps">
+        <div class="proj-step"><span class="ps-num">1</span>Release APK build করো</div>
+        <div class="proj-step"><span class="ps-num">2</span>Keystore দিয়ে sign করো</div>
+        <div class="proj-step"><span class="ps-num">3</span>Real phone এ install করো</div>
+        <div class="proj-step"><span class="ps-num">4</span>সব features test করো</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 8 -->
+<div class="sec-div"><div class="sec-line"></div><div class="sec-label">◆ Advanced Features + Final Deploy</div><div class="sec-line"></div></div>
+
+<div class="mod-card" id="m8">
+  <div class="mod-header" onclick="toggle(this)">
+    <span class="mod-num" style="background:var(--blue)">M8</span>
+    <div class="mod-info">
+      <div class="mod-title">🚀 Push Notification + App Icon + Final Deploy (FREE)</div>
+      <div class="mod-meta">
+        <span class="time-badge">⏱ ৬ দিন</span>
+        <span class="topic-chip">FCM Notification</span><span class="topic-chip">App Icon AI</span><span class="topic-chip">Dark Mode Fix</span><span class="topic-chip">Play Store</span>
+      </div>
+    </div>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="mod-body">
+    <div class="ai-box">
+      <div class="ai-steps">
+        <div class="ai-step"><span class="ai-icon">🎨</span><div class="ai-text"><strong>App icon AI দিয়ে বানাও:</strong><span class="ai-prompt">"আমার [app name] Flutter app এর জন্য একটা modern app icon design করো — [app purpose describe করো], মিনিমাল style, vibrant colors, 1024x1024 resolution"</span></div></div>
+        <div class="ai-step"><span class="ai-icon">🔔</span><div class="ai-text"><strong>Push notification code AI দিয়ে লেখো:</strong><span class="ai-prompt">"Flutter app এ Firebase Cloud Messaging (FCM) দিয়ে push notification implement করো — foreground, background, terminated state সব handle করবে। Complete code দাও"</span></div></div>
+        <div class="ai-step"><span class="ai-icon">🌙</span><div class="ai-text"><strong>Dark mode UI fix করতে:</strong><span class="ai-prompt">"আমার Flutter app এ dark mode এ এই UI issues আছে: [describe করো] — fix করো এবং proper ThemeData configuration দাও"</span></div></div>
+        <div class="ai-step"><span class="ai-icon">📲</span><div class="ai-text"><strong>Play Store listing AI দিয়ে লেখো:</strong><span class="ai-prompt">"আমার [app name] এর জন্য Google Play Store listing লেখো — short description (80 chars), full description (4000 chars), keywords সহ — Bengali + English দুটোই দাও"</span></div></div>
+      </div>
+    </div>
+
+    <div class="lessons-wrap">
+      <div class="lessons-title">📚 Lessons ও সময়</div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 1 — App icon generate + setup</div><div class="lesson-desc">ChatGPT/DALL-E দিয়ে icon বানাও, flutter_launcher_icons package use করো</div></div>
+        <div class="lesson-time">3 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 2-3 — FCM Push Notification implement</div><div class="lesson-desc">Firebase console setup, Flutter code, test notification</div></div>
+        <div class="lesson-time">3 ঘণ্টা/দিন</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 4 — Dark mode + UI fixes</div><div class="lesson-desc">AI দিয়ে UI issues fix করো, dark theme polish করো</div></div>
+        <div class="lesson-time">2 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 5 — Final APK rebuild + Real device test</div><div class="lesson-desc">New icon + notification সহ APK বানাও, phone এ test করো</div></div>
+        <div class="lesson-time">3 ঘণ্টা</div>
+      </div>
+      <div class="lesson-item">
+        <div><div class="lesson-name">Day 6 — Play Store account + App submit</div><div class="lesson-desc">$25 Play Store account, app bundle upload, review submit</div></div>
+        <div class="lesson-time">3 ঘণ্টা</div>
+      </div>
+    </div>
+
+    <div class="tools-wrap">
+      <div class="tools-title">🛠 Free Tools</div>
+      <div class="tools-grid">
+        <a href="https://pub.dev/packages/flutter_launcher_icons" class="tool-item" target="_blank"><span class="t-icon">🎨</span><div><span class="t-title">flutter_launcher_icons Package</span><span class="t-sub">Auto icon generate করে সব size এ</span></div><span class="t-badge b-free">FREE</span></a>
+        <a href="https://firebase.google.com/docs/cloud-messaging" class="tool-item" target="_blank"><span class="t-icon">🔔</span><div><span class="t-title">Firebase Cloud Messaging Docs</span><span class="t-sub">Official FCM guide</span></div><span class="t-badge b-free">FREE</span></a>
+        <a href="https://chat.openai.com" class="tool-item" target="_blank"><span class="t-icon">🤖</span><div><span class="t-title">ChatGPT DALL-E — Icon Generate</span><span class="t-sub">Free tier দিয়ে app icon বানাও</span></div><span class="t-badge b-free">FREE</span></a>
+        <a href="https://play.google.com/console" class="tool-item" target="_blank"><span class="t-icon">📱</span><div><span class="t-title">Google Play Console</span><span class="t-sub">$25 one-time, app publish করো</span></div><span class="t-badge b-tool">Tool</span></a>
+        <a href="https://www.youtube.com/watch?v=YWGjk8EI6cI" class="tool-item" target="_blank"><span class="t-icon">▶</span><div><span class="t-title">Flutter FCM Tutorial — YouTube</span><span class="t-sub">Complete push notification guide</span></div><span class="t-badge b-alt">Video</span></a>
+      </div>
+    </div>
+
+    <div class="project-box">
+      <div class="proj-label">🏆 M8 FINAL — Course Complete!</div>
+      <div class="proj-title">Published App on Play Store 🎉</div>
+      <div class="proj-steps">
+        <div class="proj-step"><span class="ps-num">1</span>AI দিয়ে app icon বানাও</div>
+        <div class="proj-step"><span class="ps-num">2</span>Push notification implement করো</div>
+        <div class="proj-step"><span class="ps-num">3</span>Final APK build করো</div>
+        <div class="proj-step"><span class="ps-num">4</span>Real device এ সব test করো</div>
+        <div class="proj-step"><span class="ps-num">5</span>Play Store এ publish করো!</div>
+        <div class="proj-step"><span class="ps-num">6</span>Portfolio এ সব projects add করো → Job/Freelancing শুরু করো!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL SUMMARY -->
+<div style="margin-top:40px;padding:20px;background:linear-gradient(135deg,rgba(168,85,247,.08),rgba(236,72,153,.08));border:1px solid rgba(168,85,247,.25);border-radius:12px">
+  <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--purple);margin-bottom:12px">🏆 Course শেষে তোমার Portfolio এ থাকবে</div>
+  <div style="display:grid;gap:6px">
+    <div style="font-size:11px;color:var(--text);display:flex;gap:8px"><span style="color:var(--green)">✅</span> Live Landing Page (Vercel এ deployed)</div>
+    <div style="font-size:11px;color:var(--text);display:flex;gap:8px"><span style="color:var(--green)">✅</span> WordPress Plugin (Free + Premium version)</div>
+    <div style="font-size:11px;color:var(--text);display:flex;gap:8px"><span style="color:var(--green)">✅</span> Full Stack Web App (Course platform)</div>
+    <div style="font-size:11px;color:var(--text);display:flex;gap:8px"><span style="color:var(--green)">✅</span> AI Web Tool (AdSense monetized)</div>
+    <div style="font-size:11px;color:var(--text);display:flex;gap:8px"><span style="color:var(--green)">✅</span> Flutter Mobile App (Play Store published)</div>
+    <div style="margin-top:10px;font-size:11px;color:#c084fc">এই ৫টা project দিয়ে Fiverr, Upwork বা local job এ সহজে কাজ পাবে!</div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function toggle(h){h.parentElement.classList.toggle('open')}
+document.getElementById('m1').classList.add('open');
+</script>
+</body>
+</html>
